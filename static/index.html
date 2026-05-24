@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识卡片共享</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 知识卡片共享</h1>
+            <p class="subtitle">团队成员分享学到的新东西</p>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="card-form">
+                    <h2>发布新卡片</h2>
+                    <form id="createForm">
+                        <div class="form-group">
+                            <label for="title">标题</label>
+                            <input type="text" id="title" required maxlength="100" placeholder="一句话总结...">
+                        </div>
+                        <div class="form-group">
+                            <label for="content">内容</label>
+                            <textarea id="content" required maxlength="2000" rows="5" placeholder="详细内容..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tags">标签（逗号分隔）</label>
+                            <input type="text" id="tags" placeholder="例如: Go, 数据库, 性能优化">
+                        </div>
+                        <button type="submit" class="btn btn-primary">发布卡片</button>
+                    </form>
+                    <div id="editCodeAlert" class="alert hidden">
+                        <strong>⚠️ 请保存好编辑码：</strong>
+                        <span id="newEditCode"></span>
+                        <br><small>删除卡片时需要用到，丢失不可找回</small>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <h2>筛选</h2>
+                    <div class="form-group">
+                        <label>排序方式</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="sort" value="latest" checked> 最近发布</label>
+                            <label><input type="radio" name="sort" value="likes"> 最多点赞</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>按标签筛选</label>
+                        <div id="tagList" class="tag-list">
+                            <span class="tag active" data-tag="">全部</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-form">
+                    <h2>删除卡片</h2>
+                    <form id="deleteForm">
+                        <div class="form-group">
+                            <label for="deleteId">卡片ID</label>
+                            <input type="number" id="deleteId" required placeholder="要删除的卡片ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="deleteCode">编辑码</label>
+                            <input type="text" id="deleteCode" required placeholder="创建时生成的编辑码">
+                        </div>
+                        <button type="submit" class="btn btn-danger">删除卡片</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="cards-header">
+                    <h2 id="cardsTitle">全部卡片</h2>
+                    <span id="cardsCount" class="count">0 张</span>
+                </div>
+                <div id="cardsContainer" class="cards-grid">
+                </div>
+                <div id="emptyState" class="empty-state hidden">
+                    <p>还没有卡片，发布第一张吧！</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
